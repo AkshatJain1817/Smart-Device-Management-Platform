@@ -10,6 +10,12 @@ app.use(express.json());
 // Connect to the database
 dbconnect();
 
+//routes
+import authRoutes from './routes/auth.routes.js';
+
+app.use('/api/auth', authRoutes);
+
+
 app.get('/', (req, res) => {
     res.send('API is running...');
 })
