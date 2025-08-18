@@ -12,8 +12,10 @@ dbconnect();
 
 //routes
 import authRoutes from './routes/auth.routes.js';
+import deviceRoutes from './routes/device.routes.js';
 
 app.use('/api/auth', authRoutes);
+app.use('/api/device', deviceRoutes);
 
 
 app.get('/', (req, res) => {
