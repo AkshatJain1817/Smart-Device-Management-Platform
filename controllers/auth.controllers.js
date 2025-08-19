@@ -6,6 +6,11 @@ import User from '../models/user.models.js';
 export const Signup = async (req, res) => {
     try{
         const { name, email, password, role } = req.body;
+        
+        const existingUser = await User.findOne({ email });
+        if (existingUser) {
+            return res.status(400).json({ success: false, message: "Email already exists" });
+        }
 
         const hashedPassword = await bcrypt.hash(password, 10);
 
@@ -14,7 +19,9 @@ export const Signup = async (req, res) => {
             email,
             password: hashedPassword,
             role
-        })
+        });
+
+
         await user.save();
 
         res.status(201).json({
@@ -48,7 +55,7 @@ export const Login = async (req, res) => {
         });
 
         const isMatch = await bcrypt.compare(password, user.password);
-        if(!isMatch) return res.status(400).json({
+        if(!isMatch) return res.status(401).json({
             success: false,
             message: 'Invalid credentials'
         });
@@ -71,7 +78,7 @@ export const Login = async (req, res) => {
             }
         })
     }catch(error){
-        res.status(500).json({
+        res.status(401).json({
             success: false,
             message: error.message
         });

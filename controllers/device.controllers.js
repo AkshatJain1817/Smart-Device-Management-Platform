@@ -58,7 +58,7 @@ export const getDevices = async (req, res) => {
 //=================get single device=========================
 export const getOneDevice = async (req, res) => {
     try{
-        const device = await Device.findById({
+        const device = await Device.findOne({
             _id: req.params.id,
             owner_id: req.user.id
         }).populate('owner_id', 'name email');

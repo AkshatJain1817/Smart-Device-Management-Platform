@@ -25,7 +25,16 @@ app.get('/', (req, res) => {
     res.send('API is running...');
 })
 
+
 const PORT = process.env.PORT || 5000;
 app.listen(PORT, () => {
     console.log(`Server is running on port ${PORT}`);
 })
+
+export default app;
+
+if(process.env.NODE_ENV === "test"){
+    app.listen(5001, () => {
+        console.log(`Test server is running on port 5001`);
+    });
+}
