@@ -7,7 +7,7 @@ const logSchema = new mongoose.Schema({
         required: true,
         index: true
     },
-    event_type:{
+    event:{
         type: String,
         required: true,
     },
