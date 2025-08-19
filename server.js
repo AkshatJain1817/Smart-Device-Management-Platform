@@ -15,10 +15,11 @@ import "./services/device.services.js"
 //routes
 import authRoutes from './routes/auth.routes.js';
 import deviceRoutes from './routes/device.routes.js';
+import logRoutes from './routes/log.routes.js'
 
 app.use('/api/auth', authRoutes);
 app.use('/api/device', deviceRoutes);
-
+app.use('/devices', logRoutes);
 
 app.get('/', (req, res) => {
     res.send('API is running...');
