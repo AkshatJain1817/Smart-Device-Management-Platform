@@ -10,6 +10,8 @@ app.use(express.json());
 // Connect to the database
 dbconnect();
 
+import "./services/device.services.js"
+
 //routes
 import authRoutes from './routes/auth.routes.js';
 import deviceRoutes from './routes/device.routes.js';

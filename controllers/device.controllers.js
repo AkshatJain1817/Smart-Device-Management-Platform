@@ -89,7 +89,7 @@ export const updateDevice = async (req, res) => {
     try{
         const {id}  = req.params;
 
-        const device = await Device.findOne({id, owner_id: req.user.id});
+        const device = await Device.findOne({_id: id, owner_id: req.user.id});
         if(!device){
             return res.status(404).json({
                 success: false,
@@ -118,7 +118,7 @@ export const deleteDevice = async (req, res) => {
     try{
         const { id } = req.params;
 
-        const device = await Device.findOneAndDelete({ _id: id, owner_id: req.user._id });
+        const device = await Device.findOneAndDelete({ _id: id, owner_id: req.user.id });
         if(!device){
             return res.status(404).json({
                 success: false,
@@ -144,7 +144,7 @@ export const heartBeat = async (req, res) => {
         const {id} = req.params;
         const {status} = req.body;
 
-        const device = await Device.findOne({ _id: id, owner_id: req.user._id})
+        const device = await Device.findOne({ _id: id, owner_id: req.user.id})
         if(!device){
             return res.status(404).json({
                 success: false,
