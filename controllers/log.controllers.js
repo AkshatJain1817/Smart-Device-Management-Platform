@@ -1,5 +1,5 @@
-import Log from "../models/log.models";
-import Device from "../models/device.models";
+import Log from "../models/log.models.js";
+import Device from "../models/device.models.js";
 
 //======================create log==============================
 export const createLog = async (req,res) => {

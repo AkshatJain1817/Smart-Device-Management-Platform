@@ -1,4 +1,3 @@
-import { required } from 'joi';
 import mongoose from 'mongoose';
 
 const logSchema = new mongoose.Schema({
@@ -13,7 +12,7 @@ const logSchema = new mongoose.Schema({
         required: true,
     },
     value:{
-        type: string,
+        type: Number,
         required: true,
     },
     timestamp:{

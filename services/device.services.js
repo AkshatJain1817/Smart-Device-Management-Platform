@@ -1,5 +1,5 @@
 import cron from 'node-cron';
-import Device from '../models/device.model.js';
+import Device from '../models/device.models.js';
 
 
 cron.schedule("0 * * * *", async () => {
