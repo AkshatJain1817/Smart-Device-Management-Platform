@@ -1,5 +1,6 @@
 import Log from "../models/log.models.js";
 import Device from "../models/device.models.js";
+import mongoose from "mongoose";
 
 //======================create log==============================
 export const createLog = async (req,res) => {
@@ -7,13 +8,16 @@ export const createLog = async (req,res) => {
         const {id} = req.params
         const {event, value} = req.body;
 
-        const device = Device.findById({_id: id, owner_id: req.user.id});
+        const device = await Device.findOne({
+            _id: new mongoose.Types.ObjectId(id),
+            owner_id: new mongoose.Types.ObjectId(req.user.id)
+        });
         if(!device) {
             return res.status(404).json({message: "Device not found"});
         }
 
         const log = new Log({
-            device_id: id,
+            device_id: new mongoose.Types.ObjectId(id),
             event,
             value
         })
@@ -32,12 +36,15 @@ export const getLogs = async (req, res) => {
         const { id } = req.params;
         const limit = parseInt(req.query.limit) || 10;
 
-        const device = await Device.findOne({_id: id, owner_id: req.user.id});
+        const device = await Device.findOne({
+            _id: new mongoose.Types.ObjectId(id),
+            owner_id: new mongoose.Types.ObjectId(req.user.id)
+        });
         if(!device){
             return res.status(404).json({message: "Device not found"});
         }
 
-        const logs = await Log.find({ device_id: id })
+        const logs = await Log.find({ device_id: new mongoose.Types.ObjectId(id) })
             .sort({ timestamp: -1 })
             .limit(limit);
         
@@ -54,7 +61,10 @@ export const getUsage = async (req, res) => {
         const {id} = req.params;
         const range = req.query.range || "24h"
 
-        const device = await Device.findOne({_id: id, owner_id: req.user.id})
+        const device = await Device.findOne({
+            _id: new mongoose.Types.ObjectId(id),
+            owner_id: new mongoose.Types.ObjectId(req.user.id)
+        });
         if(!device){
             return res.status(404).json({success: "false", message: "device not found"})
         }
