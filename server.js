@@ -1,11 +1,13 @@
 import express from 'express';
 import dotenv from 'dotenv';
 import dbconnect from './connfig/db.js';
+import { appLimiter } from "./middleware/rateLimit.middleware.js"
 
 dotenv.config();
 
 const app = express();
 app.use(express.json());
+app.use(appLimiter);
 
 // Connect to the database
 dbconnect();
