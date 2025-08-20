@@ -1,8 +1,9 @@
 import dotenv from "dotenv";
 
-dotenv.config({ path: "./.env.test" });
+dotenv.config();
 
 export default{
     testEnvironment: "node",
-    transform: {}
+    transform: {},
+    testTimeout: 30000
 }

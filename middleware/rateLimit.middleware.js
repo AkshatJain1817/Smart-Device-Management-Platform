@@ -1,6 +1,6 @@
 import rateLimit from "express-rate-limit"
 
-export const apiLimiter = rateLimit({
+export const appLimiter = rateLimit({
     windowMs: 1 * 60 * 1000,
     max: 100,
     message: {

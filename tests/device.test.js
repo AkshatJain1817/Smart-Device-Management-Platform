@@ -6,7 +6,6 @@ let token;
 let deviceId;
 
 beforeAll(async () => {
-  // use the existing server.js connection, don’t call mongoose.connect again
   await request(app).post("/api/auth/signup").send({
     name: "Device Tester",
     email: "device@test.com",
@@ -78,7 +77,7 @@ describe("Device API (Edge Cases)", () => {
     const res = await request(app)
       .post("/api/device/create")
       .set("Authorization", `Bearer ${token}`)
-      .send({ type: "light" }); // missing name
+      .send({ type: "light" });
     expect(res.statusCode).toBe(400);
   });
 

@@ -3,7 +3,6 @@ import app from "../server.js";
 import mongoose from "mongoose";
 
 beforeAll(async () => {
-  // use existing DB connection from server.js
 });
 
 afterAll(async () => {
